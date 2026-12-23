@@ -76,8 +76,8 @@ def load_sequence(path: Path, aspect_correct: bool = False, trim: bool = False) 
     """.npz of raw landmarks -> (T, F_BASE) engineered features.
 
     aspect_correct puts x in frame-height units (needs the frame size isl.extract now stores);
-    trim cuts the resting frames before and after the sign. Both default off, as the shipped model
-    was trained without them."""
+    trim cuts the resting frames before and after the sign. Both default off, as the 61-word BiLSTM
+    was trained without them; the shipped Transformer needs aspect_correct."""
     with np.load(path, allow_pickle=False) as z:
         aspect = None
         if aspect_correct:

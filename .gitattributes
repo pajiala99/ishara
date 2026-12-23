@@ -1,0 +1,2 @@
+# Built by `python -m isl.dashboard`, so it doesn't count as source code in the language bar.
+dashboard/index.html linguist-generated

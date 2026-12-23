@@ -15,7 +15,7 @@ webcam. MediaPipe's JavaScript tasks track the body and hands, `web/isl.js` comp
 
 Word-level ISL recognition from video: MediaPipe skeletal keypoints → signer-invariant
 features → Transformer encoder with attention pooling → word, text and speech. Runs live on a laptop
-webcam; no server, no video leaves the machine.
+webcam; no server, no video leaves the machine. Why it's built this way: [design notes](docs/design-notes.md).
 
 ## Model card
 
@@ -188,7 +188,7 @@ video.mp4 → frame sampling (every 3rd) → MediaPipe pose + 2 hands
 
 Per frame, 239 features: 9 upper-body pose points (x, y, visibility), both hands
 body-relative (x, y), both hands wrist-local (x, y, z), 2 presence flags; plus frame-to-frame
-deltas → 478. The rationale for each step is in `CROSS_QUESTIONS.md`.
+deltas → 478. Why each step is there: [design notes](docs/design-notes.md).
 
 ## Layout
 
@@ -252,12 +252,12 @@ pip install pytest
 pytest
 ```
 
-14 tests run in seconds on synthetic landmarks, with no dataset or camera: the feature
+15 tests run in seconds on synthetic landmarks, with no dataset or camera: the feature
 layout and its invariance to where the signer stands and how far away, the group-aware
 split (no take's tilt variants on both sides), mirroring (hands and arms swap together)
 and augmentation, both encoders,
-and that `models/bilstm_orig.pt` still loads into the current code with the 61 classes in
-`artifacts/classes.json`. CI runs them on every push to `main`. Not covered: landmark
+and that both checkpoints still load into the current code: the 315-word Transformer, which asks for
+the aspect fix, and the 61-word BiLSTM with the classes in `artifacts/classes.json`. CI runs them on every push to `main`. Not covered: landmark
 extraction from video (needs the Kaggle dataset) and the live demo (needs a webcam).
 
 ## Browser version and parity
@@ -306,7 +306,7 @@ times and read every transition between signs aloud.
 
 The window shows a mirror image, like a selfie, but landmarks are read from the frame as the camera
 filmed it: the dataset was filmed that way, and `record.py` saves takes the same way. Mirroring the
-frame before reading it, as the live demo first did, costs the shipped model 15 of the 182
+frame before reading it, as the live demo first did, cost the 61-word BiLSTM 15 of the 182
 held-out takes (167/182 on mirrored input).
 
 Confirmed words accumulate into a sentence shown at the bottom of the window:
@@ -316,7 +316,8 @@ Confirmed words accumulate into a sentence shown at the bottom of the window:
 Veena), then pyttsx3, then a printing fallback, and speaks on a worker thread with a 1.2 s
 repeat guard so recognition never blocks on the voice.
 
-Trained on Apple Silicon GPU via PyTorch MPS; training itself takes 2.2 minutes.
+Training runs on an Apple Silicon GPU through PyTorch MPS: about 9 minutes for the 315-word Transformer, 2.2 for the
+61-word BiLSTM.
 
 ## Known limitations
 

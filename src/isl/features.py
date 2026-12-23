@@ -28,7 +28,7 @@ def build_frame_features(pose, left, right, mask, aspect: float | None = None) -
     a 1920x1080 video the same body measures about twice as tall, in shoulder widths, as on a
     640x720 one. With `aspect` (width / height) x and the hands' depth z are put in frame-height
     units first, which makes the features the same whatever the frame shape. None keeps the
-    original behaviour, which the shipped model was trained on.
+    original behaviour, which the 61-word BiLSTM was trained on.
     """
     if aspect:
         pose, left, right = pose.copy(), left.copy(), right.copy()
