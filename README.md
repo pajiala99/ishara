@@ -19,7 +19,7 @@ webcam; no server, no video leaves the machine. Why it's built this way: [design
 
 ## Model card
 
-| | |
+| The model | In short |
 |---|---|
 | **Predicts** | One of 315 Indian Sign Language words, from a short video of a single isolated sign |
 | **Model** | Transformer encoder (3 layers, 4 heads) with attention pooling, 1.52M parameters: `models/isl_transformer.pt`, exported to `models/isl_transformer.onnx`. Chosen from ten models, see [Model comparison](#model-comparison-on-315-words-and-new-signers) |
