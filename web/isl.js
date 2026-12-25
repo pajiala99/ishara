@@ -167,6 +167,27 @@ export function framesToInput(frames, aspect = null) {
   return withDeltas(resample(feats, frames.length, F_BASE), SEQ_LEN, F_BASE);
 }
 
+// ------------------------------------------------------------------ live.py
+/** live.signing: the model always answers with one of its words, and someone resting with the hands in view is
+ *  "still" to it, which is one of them. So look first whether there is a sign to read: returns what is missing
+ *  ('hand': none in view, 'movement': the wrists hardly moved), or null when someone is signing. */
+export function nothingToRead(frames, aspect = null) {
+  const T = frames.length, x = buildFrameFeatures(frames, aspect);
+  if (frames.filter(fr => fr.mask[0] || fr.mask[1]).length < 0.1 * T) return 'hand';
+  const quantile = (values, q) => {
+    const s = [...values].sort((a, b) => a - b), at = q * (s.length - 1), i = Math.floor(at);
+    return i + 1 < s.length ? s[i] + (s[i + 1] - s[i]) * (at - i) : s[i];
+  };
+  for (const k of [POSE_IDX.indexOf(15) * 3, POSE_IDX.indexOf(16) * 3]) {        // each wrist's x, y in a feature row
+    const X = [], Y = [];
+    for (let t = 0; t < T; t++) { X.push(x[t * F_BASE + k]); Y.push(x[t * F_BASE + k + 1]); }
+    const mx = quantile(X, 0.5), my = quantile(Y, 0.5);
+    // a tenth of the frames at least 0.3 shoulder widths from where the wrist mostly is
+    if (quantile(X.map((v, t) => Math.hypot(v - mx, Y[t] - my)), 0.9) >= 0.3) return null;
+  }
+  return 'movement';
+}
+
 export function topK(probs, classes, k = 5) {
   return Array.from(probs, (p, i) => [classes[i], p]).sort((a, b) => b[1] - a[1]).slice(0, k);
 }

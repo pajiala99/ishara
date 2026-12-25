@@ -149,10 +149,16 @@ data is the clearest way to improve it.
 ## Running it live
 
 **Is it real-time?**
-Yes. The live app keeps the last 64 frames and predicts again every five. Finding the landmarks takes most of the time.
+Yes. The live app reads the last three seconds and predicts five times a second. Finding the landmarks takes most of the
+time. It goes by the clock, not by frames: on a computer that is half as fast, 64 frames would be twice as long.
 
 **How does it avoid speaking nonsense between signs?**
-A word is spoken only if the model is at least 60% sure, says the same word twice in a row, and hasn't just said it.
+The model always answers with some word, so it is asked only when a hand is in view and a wrist has moved. A word is
+spoken only if the model is at least 60% sure, says the same word three times in a row, and hasn't just said it.
+
+**Why is "still" never spoken?**
+Its ten clips in the dataset show someone standing with the hands down. The model learned that well: before this was
+handled, it said "still" in most rests between two signs.
 
 **Does it need Python?**
 No. [`web/isl.js`](../web/isl.js) computes the same features in the browser and runs the model through ONNX. On the 178

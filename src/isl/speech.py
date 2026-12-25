@@ -122,5 +122,11 @@ class Speaker:
         return {"pyttsx3": "pyttsx3", "print": "no engine - printing only",
                 "off": "disabled"}[self.backend]
 
-    def close(self):
+    def close(self, finish: bool = False):
+        """Stop speaking. With `finish`, first say what is still waiting: the thread ends with the program."""
+        if not finish:
+            with self._queue.mutex:
+                self._queue.queue.clear()
         self._queue.put(None)
+        if finish:
+            self._thread.join()

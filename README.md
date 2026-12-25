@@ -88,7 +88,9 @@ Rebuild: `python tools/download_include.py`, `python -m isl.extract` on `data/in
 ## Results
 
 Dataset: [Indian Sign Language Video Dataset](https://www.kaggle.com/datasets/prasadshet/indian-sign-language-video-dataset)
-(Kaggle, MIT) — 61 word classes, 3,630 clips, 1210 original takes used.
+(Kaggle, MIT) — 61 word classes, 3,630 clips, 1,210 original takes used. Six of those takes are exact copies of
+another one (five of the ten *still* clips and an *injury*). The split keeps a take's tilted versions together but
+not these: 3 of the 182 test clips below have their copy in training. In the 315-word split none of the 801 do.
 
 | Model | Test top-1 |
 |---|---|
@@ -216,6 +218,8 @@ src/isl/
   record.py          record your own clips for an unseen-signer test
   unseen_signer.py   score the model on a signer it has never seen
   realtime.py        webcam demo: live text + speech, sentence buffer
+  live.py            its decisions: is someone signing, and when does an answer count as a word
+  live_check.py      plays held-out clips to those decisions as sentences and counts right and extra words
   visualize.py       four-panel preprocessing visualiser and the invariance demo
 ```
 
@@ -252,13 +256,13 @@ pip install pytest
 pytest
 ```
 
-15 tests run in seconds on synthetic landmarks, with no dataset or camera: the feature
+18 tests run in seconds on synthetic landmarks, with no dataset or camera: the feature
 layout and its invariance to where the signer stands and how far away, the group-aware
 split (no take's tilt variants on both sides), mirroring (hands and arms swap together)
-and augmentation, both encoders,
-and that both checkpoints still load into the current code: the 315-word Transformer, which asks for
+and augmentation, both encoders, the live app's decisions (when the model is asked, when an answer
+counts as a word), and that both checkpoints still load into the current code: the 315-word Transformer, which asks for
 the aspect fix, and the 61-word BiLSTM with the classes in `artifacts/classes.json`. CI runs them on every push to `main`. Not covered: landmark
-extraction from video (needs the Kaggle dataset) and the live demo (needs a webcam).
+extraction from video (needs the dataset; `python -m isl.live_check` runs it) and the camera window (needs a webcam).
 
 ## Browser version and parity
 
@@ -297,12 +301,29 @@ python -m isl.parity compare
 python -m isl.parity site --out ../hunter-portfolio/assets/isl   # the portfolio's six demo clips
 ```
 
+The portfolio's webcam mode records five seconds and first looks whether there is a sign in them, with the live app's
+rule (`nothingToRead` in `isl.js`, the same answer as `live.py` on 9,124 stretches of cached landmarks).
+
 ## Text and speech output
 
-A prediction becomes a spoken word only after three filters: softmax confidence ≥ 0.60,
-the same word predicted on 2 consecutive windows, and not identical to the previous word.
-Without them the model — which re-predicts every 5 frames — would speak one sign a dozen
-times and read every transition between signs aloud.
+The model reads the last three seconds, five times a second. An answer becomes a spoken word only if
+
+1. someone is signing: a hand is in view and a wrist has moved by 0.3 shoulder widths or more. The model always
+   answers with one of its words, so otherwise it isn't asked. Its word *still* counts as no sign too: the
+   dataset's clips of it show someone standing with the hands down;
+2. the softmax confidence is at least 0.60;
+3. it is the same word three times in a row, and not the word that was added last.
+
+These rules are in [`src/isl/live.py`](src/isl/live.py) and go by the clock, so a slow computer reads the same three
+seconds as a fast one. `python -m isl.live_check` plays held-out clips to them as 48 sentences, with a rest before
+every sign, frame by frame through MediaPipe (results in `artifacts/live_check.json`):
+
+| Held-out clips of | Signs recognised | Words nobody signed | Without rule 1 |
+|---|---|---|---|
+| one signer (Kaggle) | 72 of 72 | 2 | 26, of which 24 *still* |
+| several signers (INCLUDE) | 99 of 120 | 5 | 10 |
+
+The signers are the ones the model learned from; expect less from someone new.
 
 The window shows a mirror image, like a selfie, but landmarks are read from the frame as the camera
 filmed it: the dataset was filmed that way, and `record.py` saves takes the same way. Mirroring the

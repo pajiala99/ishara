@@ -16,22 +16,35 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from .config import DATA_KP, ROOT, TrainConfig
+from .config import DATA_KP, ROOT, VIDEO_EXT, TrainConfig
 from .dataset import load_sequence
 from .features import build_frame_features, resample, with_deltas
 from .shipped import SHIPPED, aspect_of, held_out, load_model, video_size
 from .train import device_auto
 
 VIDEOS = ROOT / "data" / "videos" / "Video_Dataset" / "Video_Dataset"
+INCLUDE = ROOT / "data" / "include"
+BANNER = 112             # pixels above the clip for the prediction
 
 
 def video_for(npz: Path) -> Path | None:
-    """Map a cached landmark file back to the video it came from (Kaggle clips; None for others)."""
-    if DATA_KP not in npz.parents:
-        return None
-    rel = npz.relative_to(DATA_KP)
-    cand = VIDEOS / rel.with_suffix(".mp4")
-    return cand if cand.exists() else None
+    """The video a cached landmark file came from, if it is on this computer."""
+    for keypoints, videos in ((DATA_KP, VIDEOS), (INCLUDE / "keypoints", INCLUDE / "videos")):
+        if keypoints in npz.parents:
+            folder = videos / npz.relative_to(keypoints).parent
+            return next((v for v in folder.glob(f"{npz.stem}.*") if v.suffix.lower() in VIDEO_EXT), None)
+    return None
+
+
+def fit(frame, w: int, h: int):
+    """The frame in its own shape on a w x h background, so wide videos aren't squeezed."""
+    import cv2
+    s = min(w / frame.shape[1], h / frame.shape[0])
+    small = cv2.resize(frame, (round(frame.shape[1] * s), round(frame.shape[0] * s)))
+    out = np.zeros((h, w, 3), np.uint8)
+    y, x = (h - small.shape[0]) // 2, (w - small.shape[1]) // 2
+    out[y:y + small.shape[0], x:x + small.shape[1]] = small
+    return out
 
 
 def predict(model, device, seq: np.ndarray, classes, seq_len: int):
@@ -51,14 +64,13 @@ def play(video: Path, truth: str, top5, correct: bool, writer=None, show=True):
         ok, frame = cap.read()
         if not ok:
             break
-        frame = cv2.resize(frame, (640, 720))
-        cv2.rectangle(frame, (0, 0), (frame.shape[1], 112), (25, 30, 40), -1)
+        frame = np.vstack([np.full((BANNER, 640, 3), (25, 30, 40), np.uint8), fit(frame, 640, 720 - BANNER)])
         cv2.putText(frame, f"PREDICTED: {top5[0][0].replace('_',' ').upper()}", (18, 44),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.9, colour, 2)
         cv2.putText(frame, f"{top5[0][1]*100:.1f}%   truth: {truth.replace('_',' ')}", (18, 78),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.6, (200, 200, 200), 1)
         for i, (c, pr) in enumerate(top5[1:4], start=2):
-            cv2.putText(frame, f"{i}. {c.replace('_',' ')} {pr*100:.0f}%", (18, 118 + 20 * i),
+            cv2.putText(frame, f"{i}. {c.replace('_',' ')} {pr*100:.0f}%", (400, 42 + 18 * i),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.45, (210, 210, 210), 1)
         if writer is not None:
             writer.write(frame)
@@ -140,7 +152,7 @@ def main():
                     play(v, s.label, top5, ok, writer=writer, show=a.play)
     except KeyboardInterrupt:
         print("\nstopped")
-    speaker.close()
+    speaker.close(finish=True)
     if writer is not None:
         writer.release()
         print(f"wrote {a.save}")

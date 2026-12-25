@@ -67,28 +67,30 @@ def main():
 
     from .keypoints import LandmarkExtractor
     rows, ys, p1, p5 = [], [], [], []
-    with LandmarkExtractor() as ex:
-        for v in videos:
-            truth = label_from_dir(v.parent.name)
-            if truth not in idx:
-                print(f"skip {v.name}: '{truth}' is not a training class")
-                continue
+    for v in videos:
+        truth = label_from_dir(v.parent.name)
+        if truth not in idx:
+            print(f"skip {v.name}: '{truth}' is not a training class")
+            continue
+        with LandmarkExtractor() as ex:           # one per clip, as in extract.py: its tracking must not carry over
             pose, left, right, mask, _ = ex.run_video(v, stride=a.stride)
-            seq = build_frame_features(pose, left, right, mask, aspect_of(state, *video_size(v)))
-            x = torch.from_numpy(with_deltas(resample(seq, cfg.seq_len)))[None].to(device)
-            with torch.no_grad():
-                prob = model(x).softmax(-1)[0].cpu().numpy()
-            top5 = prob.argsort()[-5:][::-1]
-            pred = classes[top5[0]]
-            rows.append({"clip": v.name, "word": v.parent.name, "predicted": pred,
-                         "confidence": float(prob[top5[0]]),
-                         "correct": pred == truth,
-                         "in_top5": truth in [classes[i] for i in top5],
-                         "top5": [classes[i] for i in top5]})
-            ys.append(truth); p1.append(pred); p5.append([classes[i] for i in top5])
-            flag = "OK " if pred == truth else ("~5 " if truth in rows[-1]["top5"] else "X  ")
-            print(f"{flag}{v.parent.name:<20} -> {pred:<20} {prob[top5[0]]*100:5.1f}%   "
-                  f"top5: {', '.join(rows[-1]['top5'][:5])}")
+        seq = build_frame_features(pose, left, right, mask, aspect_of(state, *video_size(v)))
+        x = torch.from_numpy(with_deltas(resample(seq, cfg.seq_len)))[None].to(device)
+        with torch.no_grad():
+            prob = model(x).softmax(-1)[0].cpu().numpy()
+        top5 = prob.argsort()[-5:][::-1]
+        pred = classes[top5[0]]
+        rows.append({"clip": v.name, "word": v.parent.name, "predicted": pred,
+                     "confidence": float(prob[top5[0]]),
+                     "correct": pred == truth,
+                     "in_top5": truth in [classes[i] for i in top5],
+                     "top5": [classes[i] for i in top5]})
+        ys.append(truth); p1.append(pred); p5.append([classes[i] for i in top5])
+        flag = "OK " if pred == truth else ("~5 " if truth in rows[-1]["top5"] else "X  ")
+        print(f"{flag}{v.parent.name:<20} -> {pred:<20} {prob[top5[0]]*100:5.1f}%   "
+              f"top5: {', '.join(rows[-1]['top5'][:5])}")
+    if not rows:
+        raise SystemExit(f"none of the folders in {a.clips} is named after one of the model's {len(classes)} words")
 
     acc1 = float(np.mean([t == p for t, p in zip(ys, p1)]))
     acc5 = float(np.mean([t in k for t, k in zip(ys, p5)]))

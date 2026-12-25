@@ -1,0 +1,1063 @@
+{
+ "summary": {
+  "one signer (Kaggle)": {
+   "sentences": 24,
+   "signs": 72,
+   "app": {
+    "right": 72,
+    "extra": 2,
+    "most_often": [
+     [
+      "give",
+      1
+     ]
+    ]
+   },
+   "always asks": {
+    "right": 72,
+    "extra": 26,
+    "most_often": [
+     [
+      "still",
+      24
+     ]
+    ]
+   }
+  },
+  "several signers (INCLUDE)": {
+   "sentences": 24,
+   "signs": 120,
+   "app": {
+    "right": 99,
+    "extra": 5,
+    "most_often": [
+     [
+      "tool",
+      1
+     ]
+    ]
+   },
+   "always asks": {
+    "right": 99,
+    "extra": 10,
+    "most_often": [
+     [
+      "still",
+      4
+     ]
+    ]
+   }
+  }
+ },
+ "sentences": [
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "wife",
+    "injury",
+    "tiger"
+   ],
+   "app": [
+    "wife",
+    "injury",
+    "tiger"
+   ],
+   "always asks": [
+    "wife",
+    "injury",
+    "tiger"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "close",
+    "peacock",
+    "man"
+   ],
+   "app": [
+    "close",
+    "peacock",
+    "man"
+   ],
+   "always asks": [
+    "close",
+    "still",
+    "peacock",
+    "still",
+    "man"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "cauliflower",
+    "vegetables",
+    "maybe"
+   ],
+   "app": [
+    "cauliflower",
+    "vegetables",
+    "maybe"
+   ],
+   "always asks": [
+    "cauliflower",
+    "vegetables",
+    "still",
+    "maybe"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "clean",
+    "interview",
+    "radish"
+   ],
+   "app": [
+    "clean",
+    "interview",
+    "radish"
+   ],
+   "always asks": [
+    "clean",
+    "still",
+    "interview",
+    "radish"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "onion",
+    "break",
+    "wrong"
+   ],
+   "app": [
+    "onion",
+    "break",
+    "wrong"
+   ],
+   "always asks": [
+    "onion",
+    "still",
+    "break",
+    "wrong"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "good_afternoon",
+    "deer",
+    "karnataka"
+   ],
+   "app": [
+    "good_afternoon",
+    "deer",
+    "karnataka"
+   ],
+   "always asks": [
+    "good_afternoon",
+    "deer",
+    "still",
+    "karnataka"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "volcano",
+    "cucumber",
+    "writer"
+   ],
+   "app": [
+    "volcano",
+    "cucumber",
+    "writer"
+   ],
+   "always asks": [
+    "volcano",
+    "cucumber",
+    "writer"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "pigeon",
+    "carrot",
+    "break"
+   ],
+   "app": [
+    "pigeon",
+    "carrot",
+    "break"
+   ],
+   "always asks": [
+    "pigeon",
+    "still",
+    "carrot",
+    "break"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "switch",
+    "deer",
+    "giraffe"
+   ],
+   "app": [
+    "switch",
+    "deer",
+    "give",
+    "giraffe"
+   ],
+   "always asks": [
+    "switch",
+    "still",
+    "deer",
+    "give",
+    "giraffe"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "writer",
+    "tea",
+    "pigeon"
+   ],
+   "app": [
+    "writer",
+    "tea",
+    "pigeon"
+   ],
+   "always asks": [
+    "writer",
+    "tea",
+    "pigeon"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "give",
+    "cauliflower",
+    "key"
+   ],
+   "app": [
+    "give",
+    "cauliflower",
+    "maths",
+    "key"
+   ],
+   "always asks": [
+    "give",
+    "cauliflower",
+    "maths",
+    "still",
+    "key"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "turtle",
+    "vegetables",
+    "close"
+   ],
+   "app": [
+    "turtle",
+    "vegetables",
+    "close"
+   ],
+   "always asks": [
+    "turtle",
+    "vegetables",
+    "still",
+    "close"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "break",
+    "good_afternoon",
+    "cucumber"
+   ],
+   "app": [
+    "break",
+    "good_afternoon",
+    "cucumber"
+   ],
+   "always asks": [
+    "break",
+    "good_afternoon",
+    "still",
+    "cucumber"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "fedup",
+    "monkey",
+    "deer"
+   ],
+   "app": [
+    "fedup",
+    "monkey",
+    "deer"
+   ],
+   "always asks": [
+    "fedup",
+    "still",
+    "monkey",
+    "still",
+    "deer"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "umbrella",
+    "cook",
+    "cabbage"
+   ],
+   "app": [
+    "umbrella",
+    "cook",
+    "cabbage"
+   ],
+   "always asks": [
+    "umbrella",
+    "still",
+    "cook",
+    "still",
+    "cabbage"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "giraffe",
+    "busy",
+    "injury"
+   ],
+   "app": [
+    "giraffe",
+    "busy",
+    "injury"
+   ],
+   "always asks": [
+    "giraffe",
+    "still",
+    "busy",
+    "still",
+    "injury"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "injury",
+    "fedup",
+    "maths"
+   ],
+   "app": [
+    "injury",
+    "fedup",
+    "maths"
+   ],
+   "always asks": [
+    "injury",
+    "still",
+    "fedup",
+    "still",
+    "maths"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "switch",
+    "busy",
+    "close"
+   ],
+   "app": [
+    "switch",
+    "busy",
+    "close"
+   ],
+   "always asks": [
+    "switch",
+    "busy",
+    "close"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "cucumber",
+    "brinjal",
+    "fever"
+   ],
+   "app": [
+    "cucumber",
+    "brinjal",
+    "fever"
+   ],
+   "always asks": [
+    "cucumber",
+    "brinjal",
+    "fever"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "maths",
+    "maybe",
+    "close"
+   ],
+   "app": [
+    "maths",
+    "maybe",
+    "close"
+   ],
+   "always asks": [
+    "maths",
+    "still",
+    "maybe",
+    "still",
+    "close"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "pigeon",
+    "cabbage",
+    "crocodile"
+   ],
+   "app": [
+    "pigeon",
+    "cabbage",
+    "crocodile"
+   ],
+   "always asks": [
+    "pigeon",
+    "cabbage",
+    "still",
+    "crocodile"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "monkey",
+    "cry",
+    "cook"
+   ],
+   "app": [
+    "monkey",
+    "cry",
+    "cook"
+   ],
+   "always asks": [
+    "monkey",
+    "cry",
+    "still",
+    "cook"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "writer",
+    "karnataka",
+    "interview"
+   ],
+   "app": [
+    "writer",
+    "karnataka",
+    "interview"
+   ],
+   "always asks": [
+    "writer",
+    "karnataka",
+    "interview"
+   ]
+  },
+  {
+   "signers": "one signer (Kaggle)",
+   "signed": [
+    "switch",
+    "karnataka",
+    "tea"
+   ],
+   "app": [
+    "switch",
+    "karnataka",
+    "tea"
+   ],
+   "always asks": [
+    "switch",
+    "still",
+    "karnataka",
+    "tea"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "narrow",
+    "bed",
+    "morning",
+    "clothing",
+    "she"
+   ],
+   "app": [
+    "narrow",
+    "bed",
+    "morning",
+    "clothing",
+    "she"
+   ],
+   "always asks": [
+    "narrow",
+    "bed",
+    "morning",
+    "clothing",
+    "she"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "he",
+    "mouse",
+    "hello",
+    "screen",
+    "sunday"
+   ],
+   "app": [
+    "he",
+    "mouse",
+    "hello",
+    "screen"
+   ],
+   "always asks": [
+    "he",
+    "mouse",
+    "hello",
+    "screen"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "week",
+    "alive",
+    "fall",
+    "crowd",
+    "bus"
+   ],
+   "app": [
+    "alive",
+    "fall",
+    "crowd",
+    "bus"
+   ],
+   "always asks": [
+    "alive",
+    "fall",
+    "crowd",
+    "bus"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "religion",
+    "wife",
+    "clock",
+    "dry",
+    "reporter"
+   ],
+   "app": [
+    "religion",
+    "wife",
+    "tool",
+    "dry"
+   ],
+   "always asks": [
+    "religion",
+    "wife",
+    "tool",
+    "dry"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "soldier",
+    "radio",
+    "lawyer",
+    "artist",
+    "bus"
+   ],
+   "app": [
+    "radio",
+    "lawyer",
+    "artist",
+    "bus"
+   ],
+   "always asks": [
+    "radio",
+    "lawyer",
+    "artist",
+    "bus"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "spring",
+    "computer",
+    "flat",
+    "teacher",
+    "shirt"
+   ],
+   "app": [
+    "spring",
+    "computer",
+    "teacher",
+    "shirt"
+   ],
+   "always asks": [
+    "spring",
+    "computer",
+    "teacher",
+    "shirt"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "girl",
+    "good_night",
+    "university",
+    "cow",
+    "male"
+   ],
+   "app": [
+    "girl",
+    "good_night",
+    "university",
+    "cow",
+    "man"
+   ],
+   "always asks": [
+    "girl",
+    "good_night",
+    "university",
+    "cow",
+    "man"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "clothing",
+    "university",
+    "husband",
+    "we",
+    "blue"
+   ],
+   "app": [
+    "clothing",
+    "university",
+    "husband",
+    "we",
+    "blue"
+   ],
+   "always asks": [
+    "clothing",
+    "university",
+    "husband",
+    "we",
+    "blue"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "hospital",
+    "summer",
+    "medicine",
+    "they",
+    "fan"
+   ],
+   "app": [
+    "hospital",
+    "summer",
+    "medicine",
+    "they",
+    "fan"
+   ],
+   "always asks": [
+    "hospital",
+    "summer",
+    "medicine",
+    "they",
+    "fan"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "wednesday",
+    "house",
+    "pant",
+    "soldier",
+    "you_(plural)"
+   ],
+   "app": [
+    "wednesday",
+    "house",
+    "soldier",
+    "you",
+    "you_(plural)"
+   ],
+   "always asks": [
+    "wednesday",
+    "house",
+    "soldier",
+    "you",
+    "you_(plural)"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "hard",
+    "small_little",
+    "war",
+    "train_ticket",
+    "train_ticket"
+   ],
+   "app": [
+    "hard",
+    "small_little",
+    "war",
+    "train_ticket"
+   ],
+   "always asks": [
+    "hard",
+    "small_little",
+    "war",
+    "train_ticket"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "religion",
+    "shoes",
+    "sick",
+    "dog",
+    "week"
+   ],
+   "app": [
+    "religion",
+    "shoes",
+    "sick"
+   ],
+   "always asks": [
+    "religion",
+    "shoes",
+    "sick"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "library",
+    "friend",
+    "tomorrow",
+    "university",
+    "sick"
+   ],
+   "app": [
+    "library",
+    "friend",
+    "tomorrow",
+    "sick"
+   ],
+   "always asks": [
+    "library",
+    "still",
+    "friend",
+    "tomorrow",
+    "sick"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "monday",
+    "soap",
+    "deep",
+    "clothing",
+    "dress"
+   ],
+   "app": [
+    "deep",
+    "clothing"
+   ],
+   "always asks": [
+    "deep",
+    "clothing",
+    "still",
+    "clothing"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "yellow",
+    "priest",
+    "wide",
+    "park",
+    "thursday"
+   ],
+   "app": [
+    "priest",
+    "wide",
+    "extra",
+    "thursday"
+   ],
+   "always asks": [
+    "priest",
+    "wide",
+    "extra",
+    "thursday"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "king",
+    "young",
+    "ring",
+    "artist",
+    "camera"
+   ],
+   "app": [
+    "king",
+    "young",
+    "ring",
+    "artist",
+    "camera"
+   ],
+   "always asks": [
+    "king",
+    "young",
+    "ring",
+    "artist",
+    "camera"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "dream",
+    "death",
+    "long",
+    "wife",
+    "train"
+   ],
+   "app": [
+    "dream",
+    "death",
+    "long",
+    "wife",
+    "train"
+   ],
+   "always asks": [
+    "dream",
+    "death",
+    "long",
+    "wife",
+    "train"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "priest",
+    "train",
+    "shoes",
+    "store_or_shop",
+    "good_afternoon"
+   ],
+   "app": [
+    "priest",
+    "train",
+    "shoes",
+    "store_or_shop"
+   ],
+   "always asks": [
+    "priest",
+    "still",
+    "train",
+    "still",
+    "shoes",
+    "store_or_shop"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "man",
+    "baby",
+    "afternoon",
+    "year",
+    "big_large"
+   ],
+   "app": [
+    "man",
+    "baby",
+    "afternoon",
+    "year",
+    "big_large"
+   ],
+   "always asks": [
+    "man",
+    "baby",
+    "afternoon",
+    "year",
+    "big_large"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "fast",
+    "waiter",
+    "grandfather",
+    "ugly",
+    "girl"
+   ],
+   "app": [
+    "fast",
+    "waiter",
+    "grandfather",
+    "ugly"
+   ],
+   "always asks": [
+    "fast",
+    "waiter",
+    "grandfather",
+    "ugly"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "dream",
+    "tight",
+    "patient",
+    "horse",
+    "ground"
+   ],
+   "app": [
+    "dream",
+    "tight",
+    "patient",
+    "horse",
+    "ground"
+   ],
+   "always asks": [
+    "dream",
+    "tight",
+    "patient",
+    "horse",
+    "ground"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "paper",
+    "key",
+    "morning",
+    "tomorrow",
+    "good_morning"
+   ],
+   "app": [
+    "paper",
+    "key",
+    "morning",
+    "good_morning"
+   ],
+   "always asks": [
+    "paper",
+    "key",
+    "morning",
+    "good_morning"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "temple",
+    "she",
+    "author",
+    "grandfather",
+    "reporter"
+   ],
+   "app": [
+    "temple",
+    "she",
+    "author",
+    "grandfather",
+    "reporter"
+   ],
+   "always asks": [
+    "temple",
+    "she",
+    "author",
+    "grandfather",
+    "reporter"
+   ]
+  },
+  {
+   "signers": "several signers (INCLUDE)",
+   "signed": [
+    "orange",
+    "how_are_you",
+    "white",
+    "bedroom",
+    "yesterday"
+   ],
+   "app": [
+    "orange",
+    "how_are_you",
+    "healthy",
+    "white",
+    "bedroom"
+   ],
+   "always asks": [
+    "orange",
+    "how_are_you",
+    "healthy",
+    "white",
+    "bedroom"
+   ]
+  }
+ ]
+}

@@ -11,16 +11,16 @@ Keys:  space = speak the whole sentence   c = clear it   m = mute/unmute   q = q
 from __future__ import annotations
 
 import argparse
-from collections import deque
+import time
 from pathlib import Path
 
 import cv2
-import numpy as np
 import torch
 
-from .config import SEQ_LEN, TrainConfig
-from .features import build_frame_features, resample, with_deltas
+from .config import TrainConfig
+from .features import resample, with_deltas
 from .keypoints import LandmarkExtractor
+from .live import EVERY_S, HOLD, THRESHOLD, WINDOW_S, Live
 from .shipped import SHIPPED, aspect_of, load_model
 from .speech import Speaker
 from .train import device_auto
@@ -60,12 +60,12 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ckpt", type=Path, default=SHIPPED)
     ap.add_argument("--camera", type=int, default=0)
-    ap.add_argument("--window", type=int, default=SEQ_LEN)
-    ap.add_argument("--stride", type=int, default=5, help="predict every N frames")
-    ap.add_argument("--threshold", type=float, default=0.6)
-    ap.add_argument("--hold", type=int, default=2,
+    ap.add_argument("--window", type=float, default=WINDOW_S, help="seconds the model reads at a time")
+    ap.add_argument("--every", type=float, default=EVERY_S, help="seconds between two predictions")
+    ap.add_argument("--threshold", type=float, default=THRESHOLD)
+    ap.add_argument("--hold", type=int, default=HOLD,
                     help="consecutive agreeing predictions before a word is accepted")
-    ap.add_argument("--speak", action="store_true", help="speak each confirmed word")
+    ap.add_argument("--speak", action="store_true", help="start with the voice on")
     ap.add_argument("--voice", default=None, help="macOS voice name (default: Indian English)")
     ap.add_argument("--rate", type=int, default=170)
     args = ap.parse_args()
@@ -73,8 +73,9 @@ def main():
     cfg, device = TrainConfig(), device_auto()
     model, classes, state = load_model(args.ckpt, device)
 
-    speaker = Speaker(enabled=args.speak, voice=args.voice, rate=args.rate)
-    print(f"{len(classes)} classes on {device} | speech: {speaker.describe()}")
+    # the voice is always there: without --speak it starts muted, and the m and space keys still work
+    speaker = Speaker(voice=args.voice, rate=args.rate)
+    print(f"{len(classes)} classes on {device} | speech: {speaker.describe()}{'' if args.speak else ', muted (m turns it on)'}")
 
     cap = cv2.VideoCapture(args.camera)
     if not cap.isOpened():
@@ -83,11 +84,16 @@ def main():
     # the 315-word model reads x in frame-height units, so it needs the camera's frame shape
     aspect = aspect_of(state, cap.get(cv2.CAP_PROP_FRAME_WIDTH), cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
 
-    buf = {k: deque(maxlen=args.window) for k in ("pose", "left", "right", "mask")}
-    sentence: list[str] = []
-    label, conf, i = "...", 0.0, 0
-    streak_word, streak = "", 0
+    def ask(feats):
+        x = torch.from_numpy(with_deltas(resample(feats, cfg.seq_len)))[None].to(device)
+        with torch.no_grad():
+            prob = model(x).softmax(-1)[0].cpu().numpy()
+        k = int(prob.argmax())
+        return classes[k], float(prob[k])
+
+    live = Live(ask, aspect, args.window, args.every, args.threshold, args.hold)
     muted = not args.speak
+    start = time.monotonic()
 
     try:
         with LandmarkExtractor(running_mode="video") as ex:
@@ -98,51 +104,30 @@ def main():
                 # landmarks come from the frame as the camera filmed it, like the dataset clips (record.py
                 # saves takes unmirrored for the same reason); only the window below shows a mirror image
                 rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-                p, l, r, m = ex._frame(rgb, int(cap.get(cv2.CAP_PROP_POS_MSEC)) or i * 33)
-                buf["pose"].append(p); buf["left"].append(l)
-                buf["right"].append(r); buf["mask"].append(m)
-
-                if len(buf["pose"]) == args.window and i % args.stride == 0:
-                    seq = build_frame_features(np.stack(buf["pose"]), np.stack(buf["left"]),
-                                               np.stack(buf["right"]), np.stack(buf["mask"]), aspect)
-                    x = torch.from_numpy(with_deltas(resample(seq, cfg.seq_len)))[None].to(device)
-                    with torch.no_grad():
-                        prob = model(x).softmax(-1)[0].cpu().numpy()
-                    k = int(prob.argmax())
-                    conf = float(prob[k])
-                    label = classes[k] if conf >= args.threshold else "..."
-
-                    # a word counts only after `hold` agreeing predictions in a row,
-                    # which stops transitions between signs being spoken as words
-                    if label != "...":
-                        streak = streak + 1 if label == streak_word else 1
-                        streak_word = label
-                        if streak == args.hold and (not sentence or sentence[-1] != label):
-                            sentence.append(label)
-                            if not muted:
-                                speaker.say(label)
-                    else:
-                        streak, streak_word = 0, ""
+                t = time.monotonic() - start
+                word = live.step(t, ex._frame(rgb, int(t * 1000)))
+                if word and not muted:
+                    speaker.say(word)
 
                 voice_name = speaker.voice or speaker.backend
-                cv2.imshow(WIN, draw(cv2.flip(frame, 1), label, conf, args.threshold, sentence, muted, voice_name))
+                cv2.imshow(WIN, draw(cv2.flip(frame, 1), live.word or "...", live.conf, args.threshold,
+                                     live.sentence, muted, voice_name))
                 key = cv2.waitKey(1) & 0xFF
                 if key == ord("q"):
                     break
                 if key == ord(" "):
-                    speaker.say_sentence(sentence)
+                    speaker.say_sentence(live.sentence)
                 if key == ord("c"):
-                    sentence.clear()
+                    live.sentence.clear()
                 if key == ord("m"):
                     muted = not muted
-                i += 1
     except KeyboardInterrupt:
         pass
     finally:
         cap.release()
         cv2.destroyAllWindows()
-        if sentence:
-            print("sentence:", " ".join(w.replace("_", " ") for w in sentence))
+        if live.sentence:
+            print("sentence:", " ".join(w.replace("_", " ") for w in live.sentence))
         speaker.close()
 
 

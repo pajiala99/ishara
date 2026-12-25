@@ -27,6 +27,8 @@ WIN = "ISL recorder"
 
 
 def classes() -> list[str]:
+    if not VIDEOS.is_dir():
+        raise SystemExit(f"the Kaggle dataset is missing: unzip it into {VIDEOS.parents[1]} (see the README)")
     return sorted(p.name for p in VIDEOS.iterdir() if p.is_dir())
 
 

@@ -521,11 +521,11 @@ async function build() {
     const s = slide();
     header(s, "Deployment", "Real-time recognition on a laptop");
     await flowRow(s, [["Webcam\nframe", fa.FaVideo], ["MediaPipe\nlandmarks", fa.FaHandPaper],
-      ["Rolling 64-frame\nbuffer", fa.FaLayerGroup], ["Transformer\nevery 5 frames", fa.FaBrain],
+      ["Last three\nseconds", fa.FaLayerGroup], ["Transformer\n5 times a second", fa.FaBrain],
       ["Confidence\ngate 0.6", fa.FaFilter], ["Text + speech", fa.FaVolumeUp]], 1.8, 1.15);
     body(s, [
       "The same normalisation code path runs live, so the training and inference distributions match exactly.",
-      "A prediction is spoken only above the confidence threshold and only when it changes, so idle hand motion stays silent.",
+      "The model is asked only when a hand is in view and a wrist moves, and a word is spoken only above the confidence threshold and when it changes, so resting hands stay silent.",
       "MediaPipe landmarking is the bottleneck; the classifier head is sub-millisecond.",
       "Confirmed words accumulate into a sentence; space replays the whole sentence aloud, m mutes, c clears.",
       "No server and no upload — video never leaves the machine, which matters because this is face and hand data.",
@@ -545,7 +545,7 @@ async function build() {
     const s = slide();
     header(s, "Output stage", "From a prediction to text and speech");
     await flowRow(s, [["Prediction\nsoftmax over 61", null], ["Confidence gate\n≥ 0.60", null],
-      ["Hold\n2 agreeing frames", null], ["De-duplicate\nno repeats", null],
+      ["Hold\n3 agreeing answers", null], ["De-duplicate\nno repeats", null],
       ["Text + speech\nsentence buffer", null]], 1.75, 1.0);
     const colW = (W - 2 * MX - 0.4) / 2;
     card(s, MX, 3.1, colW, 2.45);
@@ -566,7 +566,7 @@ async function build() {
         fontSize: 12, valign: "top", isTextBox: true });
     card(s, MX, 5.75, W - 2 * MX, 0.95, TINT);
     s.addText([{ text: "Why the gate and the hold:  ", options: { bold: true, color: ACC_D } },
-      { text: "the model re-predicts every 5 frames, so without them a single sign would be spoken a dozen times and every transition between signs would be read aloud as a word. Speech runs on its own thread with a 1.2 s repeat guard, so recognition never stalls waiting for the voice.", options: { color: DARK } }],
+      { text: "the model predicts five times a second, so without them a single sign would be spoken a dozen times and every transition between signs would be read aloud as a word. Speech runs on its own thread with a 1.2 s repeat guard, so recognition never stalls waiting for the voice.", options: { color: DARK } }],
       { x: MX + 0.35, y: 5.75, w: W - 2 * MX - 0.7, h: 0.95, margin: 0, fontFace: "Calibri",
         fontSize: 12.5, valign: "middle", isTextBox: true });
     s.addNotes("Demo it: sign two words, then press space to replay the whole sentence aloud.");
